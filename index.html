@@ -297,6 +297,18 @@
                         <p class="text-xs text-gray-400 mt-1 ml-1"><i class="fa-solid fa-circle-info"></i> 輸入後按 Enter 即可登入 (Press Enter to login)</p>
                     </div>
 
+                    <!-- Book Selector: Hanlin B1/B3/B5 -->
+                    <div class="max-w-md mx-auto mb-4 text-left">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            <i class="fa-solid fa-book text-blue-500"></i> 冊別 (Select Book):
+                        </label>
+                        <select id="bookSelector" onchange="changeBook()" class="w-full p-4 border-2 border-blue-200 rounded-xl text-xl font-bold text-gray-700 focus:border-blue-500 focus:ring-blue-200 transition bg-blue-50 cursor-pointer">
+                            <option value="B1" selected>B1（七上）</option>
+                            <option value="B3">B3（八上）</option>
+                            <option value="B5">B5（九上）</option>
+                        </select>
+                    </div>
+
                     <!-- Unit Selector -->
                     <div class="max-w-md mx-auto mb-4 text-left">
                         <label class="block text-sm font-bold text-gray-700 mb-2">
@@ -396,6 +408,7 @@
                             <div class="text-8xl text-yellow-400 mb-4"><i class="fa-solid fa-trophy"></i></div>
                             <h3 class="text-2xl font-bold text-gray-800 mb-2">建築完成！</h3>
                             <p class="text-gray-500 mb-6">你已經掌握了所有單字的音節。</p>
+                            <button onclick="beginAgain('t1')" class="px-8 py-3 bg-orange-500 text-white rounded-full font-bold shadow-lg hover:bg-orange-600 transition">再練習一次</button>
                             <button onclick="switchTab('task2')" class="px-8 py-3 bg-blue-500 text-white rounded-full font-bold shadow-lg hover:bg-blue-600 transition">
                                 前往下一關 (Task 2)
                             </button>
@@ -419,9 +432,9 @@
                     <div class="mb-8 border-b border-gray-100 pb-8">
                         <h3 class="font-bold text-purple-800 text-xl mb-4">Step 1: 線上暖身</h3>
                         <p class="text-gray-600 mb-4">請先開啟下方對照表，點擊按鈕，練習 <strong>Vowels (母音)</strong> 與 <strong>Consonants (子音)</strong>。</p>
-                        <a href="http://www.gotoabc.url.tw/mobile/kk-list/mobile-kklist.html" target="_blank" class="inline-flex items-center gap-3 px-8 py-3 bg-purple-600 text-white rounded-full font-bold hover:bg-purple-700 transition shadow-lg shadow-purple-200 hover:-translate-y-1 w-full md:w-auto justify-center">
+                        <a href="https://kk-sounds-jasmine-41.nativetomato8.chatgpt.site" target="_blank" class="inline-flex items-center gap-3 px-8 py-3 bg-purple-600 text-white rounded-full font-bold hover:bg-purple-700 transition shadow-lg shadow-purple-200 hover:-translate-y-1 w-full md:w-auto justify-center">
                             <i class="fa-solid fa-external-link-alt"></i>
-                            前往 GoToABC 音標對照表
+                            前往 KK 音標發音練習
                         </a>
                     </div>
 
@@ -604,6 +617,7 @@
                     </div>
                     <h3 class="text-2xl font-bold text-gray-800 mb-4" id="t5-completion-title">Level 1 挑戰成功！</h3>
                     <p class="text-gray-500 mb-8" id="t5-completion-msg">接下來進入下一關。</p>
+                    <button onclick="beginAgain('t5' + t5SpeechLevel)" class="px-8 py-3 bg-yellow-500 text-white rounded-full font-bold shadow-lg hover:bg-yellow-600 transition">再練習一次</button>
                     <button id="t5-next-level-btn" onclick="startNextLevel()" class="px-10 py-4 bg-orange-500 text-white rounded-full hover:bg-orange-600 font-bold transition shadow-xl text-lg animate-bounce w-full md:w-auto">
                         進入下一關 <i class="fa-solid fa-arrow-right ml-2"></i>
                     </button>
@@ -611,10 +625,12 @@
 
                 <!-- Final Completion Screen -->
                 <div id="t5-final-completion" class="hidden text-center mt-8">
-                    <div class="inline-block bg-green-100 text-green-700 px-8 py-4 rounded-full font-bold text-xl animate-bounce shadow-lg border-2 border-green-200">
+                    <div id="t5-final-title" class="inline-block bg-green-100 text-green-700 px-8 py-4 rounded-full font-bold text-xl animate-bounce shadow-lg border-2 border-green-200">
                         <i class="fa-solid fa-medal"></i> Ping Pong Master! 四關卡完全制霸！
                     </div>
+                    <p id="t5-final-missing" class="text-red-600 mt-4 hidden"></p>
                     <div class="mt-8 flex flex-col md:flex-row justify-center gap-4">
+                        <button onclick="beginAgain('t5' + t5SpeechLevel)" class="px-8 py-3 bg-yellow-500 text-white rounded-full font-bold shadow-lg hover:bg-yellow-600 transition">再練習此關</button>
                         <button onclick="switchTab('task6')" class="px-8 py-3 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 font-bold transition shadow-lg">
                             前往 T6 聽音拼字王 <i class="fa-solid fa-arrow-right ml-2"></i>
                         </button>
@@ -671,6 +687,7 @@
                             <div class="text-8xl text-indigo-400 mb-4"><i class="fa-solid fa-crown"></i></div>
                             <h3 class="text-2xl font-bold text-gray-800 mb-2">拼字大師！</h3>
                             <p class="text-gray-500 mb-6">你已完成所有單字的拼寫挑戰。</p>
+                            <button onclick="beginAgain('t6')" class="px-8 py-3 bg-indigo-500 text-white rounded-full font-bold shadow-lg hover:bg-indigo-600 transition">再練習一次</button>
                             <button onclick="switchTab('task7')" class="px-8 py-3 bg-teal-500 text-white rounded-full font-bold shadow-lg hover:bg-teal-600 transition">
                                 前往最終輸出 (Export)
                             </button>
@@ -774,261 +791,55 @@
     <script>
         // --- SAFE STORAGE WRAPPER ---
         const memoryStorage = {};
+        let storageWarningShown = false;
         function safeSetItem(key, value) {
+            memoryStorage[key] = value;
             try { localStorage.setItem(key, value); } 
-            catch(e) { memoryStorage[key] = value; console.warn("Using in-memory storage due to sandbox limits."); }
+            catch(e) {
+                console.warn("Using in-memory storage due to sandbox limits.");
+                if (!storageWarningShown) { storageWarningShown = true; alert('目前學習進度暫存於此頁面，重新整理或關閉網頁可能遺失進度。'); }
+            }
         }
         function safeGetItem(key) {
-            try { return localStorage.getItem(key) || memoryStorage[key]; } 
+            if (Object.prototype.hasOwnProperty.call(memoryStorage, key)) return memoryStorage[key];
+            try { return localStorage.getItem(key); }
             catch(e) { return memoryStorage[key] || null; }
+        }
+        function readStoredArray(key) {
+            try { const data = JSON.parse(safeGetItem(key) || '[]'); return Array.isArray(data) ? data : []; }
+            catch (_) { return []; }
         }
 
         // --- DATA CONFIGURATION ---
-        const unitData = {
-            "U1": `foreign | for/eign | [ˈfɔrən] | 外國的
-than | than | [ðæn] | 比
-friendly | friend/ly | [ˈfrɛndli] | 友善的
-convenient | con/ven/ient | [kənˈvinjənt] | 便利的
-pork | pork | [pɔrk] | 豬肉
-beef | beef | [bif] | 牛肉
-delicious | de/li/cious | [dɪˈlɪʃəs] | 美味的
-feel | feel | [fil] | 感到
-steak | steak | [stek] | 牛排
-menu | men/u | [ˈmɛnju] | 菜單
-waitress | wait/ress | [ˈwetrɪs] | 女服務生
-ham | ham | [hæm] | 火腿
-butter | but/ter | [ˈbʌtɚ] | 奶油
-medium | me/di/um | [ˈmidiəm] | 五分熟;中等的
-meat | meat | [mit] | 肉
-smell | smell | [smɛl] | 聞起來;氣味
-taste | taste | [test] | 嚐起來;味道
-as... as... | as/as | [æz æz] | 如同...一樣...
-get around | get/a/round | [gɛt əˈraʊnd] | 各處旅行
-dish | dish | [dɪʃ] | 菜餚
-more | more | [mɔr] | 更...
-get | get | [gɛt] | 變成
-sound | sound | [saʊnd] | 聽起來
-top | top | [tɑp] | 頂部(的)
-fries | fries | [fraɪz] | 薯條
-knife | knife | [naɪf] | 刀子
-fork | fork | [fɔrk] | 叉子
-noodle | noo/dle | [ˈnudl] | 麵
-chopsticks | chop/sticks | [ˈtʃɑpˌstɪks] | 筷子
-spoon | spoon | [spun] | 湯匙
-fried chicken | fried/chick/en | [fraɪd ˈtʃɪkən] | 炸雞
-waiter | wait/er | [ˈwetɚ] | 男服務生
-strawberry | straw/ber/ry | [ˈstrɔˌbɛri] | 草莓
-bun | bun | [bʌn] | 小圓麵包
-# Reading
-earth | earth | [ɜrθ] | 地球
-bring | bring | [brɪŋ] | 帶來;攜帶
-smile | smile | [smaɪl] | 微笑
-land | land | [lænd] | 陸地;落地
-rock | rock | [rɑk] | 岩石
-shape | shape | [ʃep] | 形狀
-clear | clear | [klɪr] | 晴朗的;清楚的
-comfortable | com/fort/a/ble | [ˈkʌmfɚtəb!] | 舒適的
-fill | fill | [fɪl] | 充滿;裝滿
-pack | pack | [pæk] | 打包;塞進`,
-            "U2": `grass | grass | [græs] | 草地
-red fire ant | red/fire/ant | [rɛd faɪr ænt] | 紅火蟻
-dangerous | dan/ger/ous | [ˈdendʒərəs] | 危險的
-bite | bite | [baɪt] | 咬;咬(傷)
-death | death | [dɛθ] | 死亡
-kick | kick | [kɪk] | 踢
-themselves | them/selves | [ðəmˈsɛlvz] | 他們自己
-kill | kill | [kɪl] | 殺死
-stay away from | stay/a/way/from | [ste əˈwe frɑm] | 遠離...
-agree | a/gree | [əˈgri] | 同意
-circle | cir/cle | [ˈsɜrk!] | 圓圈
-myself | my/self | [maɪˈsɛlf] | 我自己
-snake | snake | [snek] | 蛇
-wet | wet | [wɛt] | 潮濕的
-scary | scar/y | [ˈskɛri] | 令人害怕的
-deep | deep | [dip] | 深的
-true | true | [tru] | 真實的
-most | most | [most] | 最...
-give a hand | give/a/hand | [gɪv ə hænd] | 幫助...
-spider | spi/der | [ˈspaɪdɚ] | 蜘蛛
-gram | gram | [græm] | 公克
-insect | in/sect | [ˈɪnsɛkt] | 昆蟲
-bee | bee | [bi] | 蜜蜂
-inch | inch | [ɪntʃ] | 吋
-wide | wide | [waɪd] | 寬的
-kilogram | kil/o/gram | [ˈkɪləˌgræm] | 公斤
-nature | na/ture | [ˈnetʃɚ] | 大自然
-below | be/low | [bəˈlo] | 在...之下
-sea level | sea/lev/el | [si ˈlɛv!] | 海平面
-mile | mile | [maɪl] | 英里
-feet | feet | [fit] | 英尺
-# Reading
-smart | smart | [smɑrt] | 聰明的
-traffic | traf/fic | [ˈtræfɪk] | 交通
-appear | ap/pear | [əˈpɪr] | 似乎
-air | air | [ɛr] | 空氣
-far | far | [fɑr] | 遠
-slow | slow | [slo] | 放慢
-light | light | [laɪt] | 燈;光
-cross | cross | [krɔs] | 穿越`,
-            "U3": `loudly | loud/ly | [ˈlaʊdli] | 大聲地
-hard | hard | [hɑrd] | 努力地;困難的
-well | well | [wɛl] | 好地
-share | share | [ʃɛr] | 分享
-weak | weak | [wik] | 虛弱的
-hen | hen | [hɛn] | 母雞
-dirty | dirt/y | [ˈdɜrti] | 髒的
-bow | bow | [baʊ] | 鞠躬
-without | with/out | [wɪˈðaʊt] | 沒有
-quickly | quick/ly | [ˈkwɪkli] | 快地
-web page | web/page | [ˈwɛb ˌpedʒ] | 網頁
-service | serv/ice | [ˈsɜrvɪs] | 服務
-wise | wise | [waɪz] | 明智的
-cheer | cheer | [tʃɪr] | 歡呼
-celebrate | cel/e/brate | [ˈsɛləˌbret] | 慶祝
-mean | mean | [min] | 刻薄的
-make | make | [mek] | 製作;使...
-break | break | [brek] | 休息
-over | o/ver | [ˈovɚ] | 超過
-treat | treat | [trit] | 對待
-have | have | [hæv] | 使...
-grape | grape | [grep] | 葡萄
-goose | goose | [gus] | 鵝
-duck | duck | [dʌk] | 鴨
-goat | goat | [got] | 山羊
-sheep | sheep | [ʃip] | 綿羊
-peach | peach | [pitʃ] | 桃子
-turtle | tur/tle | [ˈtɜrt!] | 烏龜
-pear | pear | [pɛr] | 梨子
-papaya | pa/pa/ya | [pəˈpaɪə] | 木瓜
-vegetable | veg/e/ta/ble | [ˈvɛdʒətəb!] | 蔬菜
-guava | gua/va | [ˈgwɑvə] | 芭樂
-tomato | to/ma/to | [təˈmeto] | 番茄
-watermelon | wa/ter/mel/on | [ˈwɔtɚˌmɛlən] | 西瓜
-# Reading
-American | A/mer/i/can | [əˈmɛrɪkən] | 美國人
-million | mil/lion | [ˈmɪljən] | 百萬
-pound | pound | [paʊnd] | 磅
-pick | pick | [pɪk] | 採摘
-bean | bean | [bin] | 豆
-cent | cent | [sɛnt] | 美分
-chance | chance | [tʃæns] | 機會
-choose | choose | [tʃuz] | 選擇`,
-            "U4": `typhoon | ty/phoon | [taɪˈfun] | 颱風
-blow | blow | [blo] | 吹
-rose | rose | [roz] | 玫瑰花
-balcony | bal/co/ny | [ˈbælkəni] | 陽台
-must | must | [mʌst] | 必須
-prepare | pre/pare | [prɪˈpɛr] | 準備
-should | should | [ʃʊd] | 應該
-candle | can/dle | [ˈkænd!] | 蠟燭
-radio | ra/di/o | [ˈrediˌo] | 收音機
-news | news | [njuz] | 新聞
-if | if | [ɪf] | 如果
-or | or | [ɔr] | 否則
-have to | have/to | [ˈhæv tə] | 必須
-go out | go/out | [go aʊt] | 熄滅
-train | train | [tren] | 訓練
-face | face | [fes] | 面對
-try one's best | try/one's/best | [traɪ wʌnz bɛst] | 盡力而為
-turn on | turn/on | [tɜrn ɑn] | 打開
-latest | lat/est | [ˈletɪst] | 最新的
-star | star | [stɑr] | 星星
-shine | shine | [ʃaɪn] | 閃耀
-giant | gi/ant | [ˈdʒaɪənt] | 巨大的
-wave | wave | [wev] | 浪
-rainbow | rain/bow | [ˈrenˌbo] | 彩虹
-pretty | pret/ty | [ˈprɪti] | 漂亮的
-garden | gar/den | [ˈgɑrdn] | 花園
-frog | frog | [frɑg] | 青蛙
-noise | noise | [nɔɪz] | 噪音
-pond | pond | [pɑnd] | 池塘
-noisy | nois/y | [ˈnɔɪzi] | 嘈雜的
-# Reading
-earthquake | earth/quake | [ˈɜrθˌkwek] | 地震
-bravely | brave/ly | [ˈbrevli] | 勇敢地
-sharp | sharp | [ʃɑrp] | 尖銳的
-reach | reach | [ritʃ] | 到達
-space | space | [spes] | 空間
-size | size | [saɪz] | 大小;尺寸
-as | as | [æz] | 作為;如同
-times | times | [taɪmz] | 倍`,
-            "U5": `although | al/though | [ɔlˈðo] | 雖然
-matter | mat/ter | [ˈmætɚ] | 問題
-sore throat | sore/throat | [sor θrot] | 喉嚨痛
-explain | ex/plain | [ɪkˈsplen] | 解釋
-cough | cough | [kkɔf] | 咳嗽
-probably | prob/a/bly | [ˈprɑbəbli] | 很可能
-take care of | take/care/of | [tek kɛr ʌv] | 照顧
-noon | noon | [nun] | 中午
-both | both | [boθ] | 兩者(都)
-medicine | med/i/cine | [ˈmɛdəsn] | 藥
-honey | hon/ey | [ˈhʌni] | 蜂蜜
-lemon | lem/on | [ˈlɛmən] | 檸檬
-useful | use/ful | [ˈjusfəl] | 有用的
-stand | stand | [stænd] | 攤位
-feel like | feel/like | [fil laɪk] | 想要
-cold | cold | [kold] | 感冒
-well | well | [wɛl] | 健康的
-treat | treat | [trit] | 治療
-head | head | [hɛd] | 頭
-headache | head/ache | [ˈhɛdˌek] | 頭痛
-stomachache | stom/ach/ache | [ˈstʌməkˌek] | 胃痛
-fever | fe/ver | [ˈfivɚ] | 發燒
-runny nose | run/ny/nose | [ˈrʌni noz] | 流鼻水
-knee | knee | [ni] | 膝蓋
-nail | nail | [nel] | 指甲
-finger | fin/ger | [ˈfɪŋgɚ] | 手指
-neck | neck | [nɛk] | 脖子
-shoulder | shoul/der | [ˈʃoldɚ] | 肩膀
-# Reading
-bakery | bak/er/y | [ˈbekəri] | 麵包店
-common | com/mon | [ˈkɑmən] | 常見的
-actually | ac/tual/ly | [ˈæktʃʊəli] | 實際上
-helpful | help/ful | [ˈhɛlpfəl] | 有幫助的
-root | root | [rut] | 根
-reason | rea/son | [ˈrizn] | 原因
-power up | pow/er/up | [ˈpaʊɚ ʌp] | 增強力量
-sweet | sweet | [swit] | 甜食
-sharp | sharp | [ʃɑrp] | 敏銳的`,
-            "U6": `pass | pass | [pæs] | 傳遞
-throw | throw | [θro] | 丟;投擲
-point | point | [pɔɪnt] | 得分
-win | win | [wɪn] | 贏
-until | un/til | [ənˈtɪl] | 直到
-member | mem/ber | [ˈmɛmbɚ] | 成員
-group | group | [grup] | 團體
-fail | fail | [fel] | 失敗
-test | test | [tɛst] | 考試
-afraid | a/fraid | [əˈfred] | 害怕的
-forget | for/get | [fɚˈgɛt] | 忘記
-fresh | fresh | [frɛʃ] | 新鮮的
-count in | count/in | [kaʊnt ɪn] | 算...一份
-begin | be/gin | [bɪˈgɪn] | 開始
-meeting | meet/ing | [ˈmitɪŋ] | 會議
-come on | come/on | [kʌm ɑn] | 快點
-excuse | ex/cuse | [ɪkˈskjus] | 藉口
-around the corner | a/round/the/cor/ner | [əˈraʊnd ðə ˈkɔrnɚ] | 即將來臨
-grade | grade | [gred] | 成績
-hold back | hold/back | [hold bæk] | 阻礙
-few | few | [fju] | 很少
-simple | sim/ple | [ˈsɪmp!] | 簡單的
-expect | ex/pect | [ɪkˈspɛkt] | 預計
-mistake | mis/take | [mɪˈstek] | 錯誤
-angle | an/gle | [ˈæŋg!] | 角度
-allow | al/low | [əˈlaʊ] | 允許
-laugh | laugh | [læf] | 笑
-keep in mind | keep/in/mind | [kip ɪn maɪnd] | 記住
-# Reading
-honest | hon/est | [ˈɑnɪst] | 誠實的
-lead to | lead/to | [lid tu] | 導致
-push | push | [pʊʃ] | 推
-excellent | ex/cel/lent | [ˈɛkslənt] | 優秀的
-be able to | be/a/ble/to | [bi ˈeb! tu] | 能夠
-define | de/fine | [dɪˈfaɪn] | 下定義
-matter | mat/ter | [ˈmætɚ] | 重要
-picture | pic/ture | [ˈpɪktʃɚ] | 想像
-as for | as/for | [æz fɔr] | 至於
-to the full | to/the/full | [tu ðə fʊl] | 盡可能`
+        // Vocabulary data is loaded from moe_vocab_data.json (the only vocabulary source).
+        let sourceVocabulary = null;
+        let currentBook = "B1";
+        let activeUnitData = {};
+        const recordsToLegacyUnit = records => {
+            const rows = [];
+            let section = "dialogue";
+            records.forEach(record => {
+                if (record.section === "reading" && section !== "reading") {
+                    rows.push("# Reading");
+                    section = "reading";
+                }
+                rows.push([record.word, record.syllables, record.phonetic, record.meaning].join(" | "));
+            });
+            return rows.join("\n");
+        };
+        const getBookUnits = bookCode => Object.fromEntries(
+            Object.entries(sourceVocabulary.books[bookCode].units).map(([unit, value]) =>
+                [unit, recordsToLegacyUnit(value.records)]
+            )
+        );
+        const loadVocabularyData = async () => {
+            const response = await fetch("./moe_vocab_data.json", { cache: "no-store" });
+            if (!response.ok) throw new Error(`Vocabulary data load failed: ${response.status}`);
+            sourceVocabulary = await response.json();
+            if (!sourceVocabulary.books || sourceVocabulary.record_count !== 683) {
+                throw new Error("Vocabulary data validation failed.");
+            }
+            activeUnitData = getBookUnits(currentBook);
         };
 
         // Current State
@@ -1036,6 +847,62 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
         let currentVocabType = "all";
         let currentStudentId = ""; // To store student name/ID
         let vocabList = [];
+        let t1Order = [], t5Order = [], t6Order = [];
+        let rounds = {}, practiceEpoch = 0, t1Locked = false, t6Locked = false;
+        function invalidatePractice() {
+            practiceEpoch++;
+            t1Locked = t6Locked = false;
+            t5Processing = false;
+            if (recognition) { try { recognition.abort(); } catch (_) {} }
+            isListening = false;
+        }
+        function roundKey() { return getStorageKey() + '_rounds_' + currentVocabType; }
+        function saveRounds() { if (currentStudentId) safeSetItem(roundKey(), JSON.stringify(rounds)); }
+        function roundFor(name, historyField) {
+            const ids = vocabList.map(item => item.id);
+            let round = rounds[name];
+            if (!round || !Array.isArray(round.order) || !Array.isArray(round.done) || round.order.length !== ids.length || new Set(round.order).size !== ids.length || !round.order.every(id => ids.includes(id)) || new Set(round.done).size !== round.done.length || !round.done.every(id => ids.includes(id))) {
+                round = rounds[name] = {order: newQuestionOrder(), done: vocabList.filter(item => item[historyField]).map(item => item.id)};
+            }
+            return round;
+        }
+        function beginAgain(name) {
+            invalidatePractice();
+            rounds[name] = {order: newQuestionOrder(), done: []};
+            saveRounds();
+            if (name === 't1') { t1Order = rounds[name].order; t1CurrentIndex = 0; updateT1Display(); }
+            else if (name === 't6') { t6Order = rounds[name].order; t6CurrentIndex = 0; updateT6Display(); }
+            else startPingPong(Number(name.slice(2)));
+        }
+        function completeRoundItem(name, id) {
+            if (!rounds[name].done.includes(id)) rounds[name].done.push(id);
+            saveRounds();
+        }
+        function shuffle(items) {
+            const result = [...items];
+            for (let i = result.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [result[i], result[j]] = [result[j], result[i]];
+            }
+            return result;
+        }
+        function currentQuestion(order, index) {
+            return vocabList.find(item => item.id === order[index]);
+        }
+        function newQuestionOrder() {
+            return shuffle(vocabList.map(item => item.id));
+        }
+        function restoreQuestionOrders() {
+            if (!currentStudentId) return;
+            const key = getStorageKey() + '_orders_' + currentVocabType;
+            let saved = {};
+            try { saved = JSON.parse(safeGetItem(key) || '{}'); } catch (_) {}
+            const ids = vocabList.map(item => item.id);
+            const valid = order => Array.isArray(order) && order.length === ids.length && new Set(order).size === ids.length && order.every(id => ids.includes(id));
+            t1Order = valid(saved.t1) ? saved.t1 : newQuestionOrder();
+            t6Order = valid(saved.t6) ? saved.t6 : newQuestionOrder();
+            safeSetItem(key, JSON.stringify({t1: t1Order, t6: t6Order}));
+        }
         let t1CurrentIndex = 0;
         let t5CurrentIndex = 0;
         let t6CurrentIndex = 0;
@@ -1099,7 +966,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
         ];
 
         // --- INITIALIZATION ---
-        window.onload = function() {
+        window.onload = async function() {
             const today = new Date();
             document.getElementById('report-date').innerText = `${today.getFullYear()}/${today.getMonth()+1}/${today.getDate()}`;
             
@@ -1115,23 +982,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
                     const result = event.results[0][0].transcript;
                     checkSpeechResult(result);
                 };
-                recognition.onerror = function(event) {
-                    stopListeningUI();
-                    
-                    // Add handling for 'aborted' error
-                    if (event.error === 'aborted') {
-                        console.log("Speech recognition was manually stopped.");
-                    } else if (event.error === 'no-speech') {
-                        console.log("Speech recognition timeout: No speech detected.");
-                        document.getElementById('t5-sub-text').innerText = "未偵測到聲音，請再按一次麥克風。";
-                    } else if(event.error === 'not-allowed') {
-                         console.error("Speech recognition error", event.error);
-                        document.getElementById('t5-sub-text').innerText = "請允許麥克風存取權限。";
-                    } else {
-                         console.error("Speech recognition error", event.error);
-                        document.getElementById('t5-sub-text').innerText = "辨識失敗，請再試一次！";
-                    }
-                };
+                recognition.onerror = handleSpeechError;
                 recognition.onend = function() {
                     // Check if it's currently marked as listening before stopping UI
                     if(isListening){
@@ -1151,7 +1002,13 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
                 }
             }
 
-            loadUnitData('U6');
+            try {
+                await loadVocabularyData();
+                loadUnitData('U6');
+            } catch (error) {
+                console.error(error);
+                alert('無法載入教材單字資料：' + error.message);
+            }
             
             // Add Enter key listener for Task 6
             document.getElementById('t6-input').addEventListener('keypress', function (e) {
@@ -1179,13 +1036,13 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
             const zone = document.getElementById('teacher-edit-zone');
             zone.classList.toggle('hidden');
             if(!zone.classList.contains('hidden')) {
-                document.getElementById('teacherInput').value = unitData[currentUnit];
+                document.getElementById('teacherInput').value = activeUnitData[currentUnit];
             }
         }
 
         function saveTeacherData() {
             const newData = document.getElementById('teacherInput').value;
-            unitData[currentUnit] = newData;
+            activeUnitData[currentUnit] = newData;
             loadUnitData(currentUnit);
             toggleTeacherMode();
             alert("單字已更新！(注意：此更新僅限本次使用，若要在 Google Site 永久生效，請複製文字並修改原始碼中的 unitData)");
@@ -1240,7 +1097,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
         function parseImportedText(text) {
             const lines = text.split('\n');
             let currentParseUnit = document.getElementById('unitSelector').value; 
-            let parsedData = { ...unitData }; 
+            let parsedData = { ...activeUnitData }; 
             let currentBuffer = [];
             const foundUnits = new Set();
             let hasValidData = false;
@@ -1294,7 +1151,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
             if (foundUnits.size > 0) {
                 // 將解析後的資料覆寫進全域變數
                 Object.keys(parsedData).forEach(k => {
-                    unitData[k] = parsedData[k];
+                    activeUnitData[k] = parsedData[k];
                 });
                 
                 // 動態增加不存在的 Unit 選項到下拉選單
@@ -1311,12 +1168,18 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
 
                 alert("成功從 PDF 擷取單字！\n偵測到單元：" + Array.from(foundUnits).join(', ') + "\n請在下方文字方塊檢查格式，確認無誤後點擊「儲存並更新」。");
                 selector.value = Array.from(foundUnits)[0];
-                document.getElementById('teacherInput').value = unitData[selector.value];
+                document.getElementById('teacherInput').value = activeUnitData[selector.value];
             } else {
                 // 若格式太亂無法自動分類，則純文字貼上讓老師手動處理
                 document.getElementById('teacherInput').value += '\n' + text;
                 alert("未能自動偵測到標準的單字格式或 Unit 標籤。\n已將擷取的原始文字附加至文字方塊中，請手動調整排版。");
             }
+        }
+
+        function changeBook() {
+            currentBook = document.getElementById('bookSelector').value;
+            activeUnitData = getBookUnits(currentBook);
+            loadUnitData(document.getElementById('unitSelector').value);
         }
 
         function changeUnit() {
@@ -1342,13 +1205,19 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
         }
 
         function getStorageKey() {
-            return `VA_Data_${currentStudentId}_${currentUnit}`;
+            return `VA_Data_${currentStudentId}_${currentBook}_${currentUnit}`;
         }
 
         function saveProgress() {
             if (!currentStudentId) return;
+            const original = safeGetItem(getStorageKey());
+            const backupKey = getStorageKey() + '_original_backup';
+            if (original && !safeGetItem(backupKey)) safeSetItem(backupKey, original);
             // Save essential fields that represent progress
-            const dataToSave = vocabList.map(item => ({
+            const previous = readStoredArray(getStorageKey());
+            const currentIds = new Set(vocabList.map(item => item.id));
+            const dataToSave = previous.filter(item => item && (item.id === undefined || !currentIds.has(item.id))).concat(vocabList.map(item => ({
+                id: item.id,
                 word: item.word,
                 status: item.status,
                 t1Completed: item.t1Completed,
@@ -1358,19 +1227,26 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
                 passedLevel4: item.passedLevel4,
                 spellingCompleted: item.spellingCompleted,
                 t5Forced: item.t5Forced
-            }));
+            })));
             safeSetItem(getStorageKey(), JSON.stringify(dataToSave));
             console.log("Progress saved for " + currentStudentId);
         }
 
         function loadProgress() {
             if (!currentStudentId) return;
+            invalidatePractice();
+            try { const value = JSON.parse(safeGetItem(roundKey()) || '{}'); rounds = value && typeof value === 'object' && !Array.isArray(value) ? value : {}; } catch (_) { rounds = {}; }
+            vocabList.forEach(item => {
+                item.status = 'green';
+                item.t1Completed = item.passedLevel1 = item.passedLevel2 = item.passedLevel3 = item.passedLevel4 = item.spellingCompleted = item.t5Forced = false;
+            });
             const savedJson = safeGetItem(getStorageKey());
             if (savedJson) {
-                const savedData = JSON.parse(savedJson);
+                const savedData = readStoredArray(getStorageKey()).filter(item => item && typeof item === 'object');
+                const unitWords = (activeUnitData[currentUnit] || '').split('\n').filter(line => !line.trim().startsWith('#') && line.includes('|')).map(line => line.split('|')[0].trim());
                 // Merge saved data into current vocabList based on word matching
                 vocabList.forEach(item => {
-                    const savedItem = savedData.find(s => s.word === item.word);
+                    const savedItem = savedData.find(s => s.id === item.id && s.word === item.word) || (unitWords.filter(word => word === item.word).length === 1 && savedData.filter(s => s.id === undefined && s.word === item.word).length === 1 ? savedData.find(s => s.id === undefined && s.word === item.word) : null);
                     if (savedItem) {
                         item.status = savedItem.status || 'green';
                         item.t1Completed = savedItem.t1Completed || false;
@@ -1384,6 +1260,14 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
                 });
                 console.log("Progress loaded for " + currentStudentId);
                 
+            }
+                t1Order = roundFor('t1', 't1Completed').order;
+                t6Order = roundFor('t6', 'spellingCompleted').order;
+                saveRounds();
+                document.getElementById('t5-game-area').classList.add('hidden');
+                document.getElementById('t5-level-completion').classList.add('hidden');
+                document.getElementById('t5-final-completion').classList.add('hidden');
+                document.getElementById('t5-level-select').classList.remove('hidden');
                 // 重置指標確保從頭開始掃描未完成項目 (Reset indices to scan for uncompleted)
                 t1CurrentIndex = 0;
                 t5CurrentIndex = 0;
@@ -1394,7 +1278,6 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
                 renderTask3();
                 renderRescueStation();
                 updateT6Display();
-            }
         }
 
         function clearStudentData() {
@@ -1406,11 +1289,17 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
         }
 
         function loadUnitData(unit) {
+            invalidatePractice();
+            rounds = {};
+            document.getElementById('t5-game-area').classList.add('hidden');
+            document.getElementById('t5-level-completion').classList.add('hidden');
+            document.getElementById('t5-final-completion').classList.add('hidden');
+            document.getElementById('t5-level-select').classList.remove('hidden');
             currentUnit = unit;
             document.getElementById('unitSelector').value = unit;
             document.getElementById('header-unit-display').innerText = document.getElementById('unitSelector').options[document.getElementById('unitSelector').selectedIndex].text;
             
-            parseData(unitData[unit]);
+            parseData(activeUnitData[unit]);
 
             // If user is already logged in, reload their progress for this new unit
             if(currentStudentId) {
@@ -1460,7 +1349,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
                 const parts = trimmedLine.split('|').map(s => s.trim());
                 if (parts.length >= 4) {
                     vocabList.push({
-                        id: vocabList.length, // Use array length as unique ID for current session
+                        id: index, // Stable within the source unit, independent of filtering and shuffle
                         word: parts[0],
                         answer: parts[1], 
                         ipa: parts[2],
@@ -1484,6 +1373,11 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
                 const j = Math.floor(Math.random() * (i + 1));
                 [vocabList[i], vocabList[j]] = [vocabList[j], vocabList[i]];
             }
+            t1Order = newQuestionOrder();
+            t5Order = newQuestionOrder();
+            t6Order = newQuestionOrder();
+            t1Order = roundFor('t1', 't1Completed').order;
+            t6Order = roundFor('t6', 'spellingCompleted').order;
             
             initTask1();
             initTask6(); 
@@ -1528,6 +1422,9 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
         }
 
         function switchTab(tabId) {
+            invalidatePractice();
+            t1CurrentIndex = 0;
+            t6CurrentIndex = 0;
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.getElementById(tabId).classList.remove('hidden');
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
@@ -1541,6 +1438,8 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
             if(tabId === 'task4') renderRescueStation();
             if(tabId === 'task7') generateReport(); 
             if(tabId === 'task6') updateT6Display(); 
+            if(tabId === 'task1') updateT1Display();
+            if(tabId === 'task5' && !document.getElementById('t5-game-area').classList.contains('hidden')) { t5CurrentIndex = 0; updateT5Card(); }
             
             if(tabId === 'task5') {
                  if(document.getElementById('t5-game-area').classList.contains('hidden') && 
@@ -1563,14 +1462,14 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
 
         function updateT1Display() {
             // 自動跳過已完成的單字 (Skip completed items)
-            while(t1CurrentIndex < vocabList.length && vocabList[t1CurrentIndex].t1Completed) {
+            while(t1CurrentIndex < vocabList.length && rounds.t1.done.includes(t1Order[t1CurrentIndex])) {
                 t1CurrentIndex++;
             }
 
             const content = document.getElementById('t1-content');
             const completion = document.getElementById('t1-completion');
             const total = vocabList.length;
-            const completedCount = vocabList.filter(i => i.t1Completed).length;
+            const completedCount = rounds.t1.done.length;
 
             if (total === 0) {
                  content.classList.add('hidden');
@@ -1588,7 +1487,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
             content.classList.remove('hidden');
             completion.classList.add('hidden');
 
-            const item = vocabList[t1CurrentIndex];
+            const item = currentQuestion(t1Order, t1CurrentIndex);
             document.getElementById('t1-word').innerText = item.word;
             document.getElementById('t1-meaning').innerText = item.meaning;
             document.getElementById('t1-current-num').innerText = Math.min(completedCount + 1, total);
@@ -1599,7 +1498,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
         }
 
         function playCurrentWord() {
-            const item = vocabList[t1CurrentIndex];
+            const item = currentQuestion(t1Order, t1CurrentIndex);
             if(item) {
                 const utterance = new SpeechSynthesisUtterance(item.word);
                 utterance.lang = 'en-US';
@@ -1608,16 +1507,22 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
         }
 
         function checkSyllableAnswer(count) {
-            const item = vocabList[t1CurrentIndex];
+            if (t1Locked) return;
+            const item = currentQuestion(t1Order, t1CurrentIndex);
             const feedbackMsg = document.getElementById('t1-feedback-msg');
             
             if (count === item.syllableCount) {
+                t1Locked = true;
+                completeRoundItem('t1', item.id);
                 item.t1Completed = true;
                 saveProgress(); // SAVE
                 feedbackMsg.style.opacity = '0'; 
                 showFirework('t1-firework-overlay'); 
+                const epoch = practiceEpoch;
                 setTimeout(() => {
+                    if (epoch !== practiceEpoch) return;
                     t1CurrentIndex++;
+                    t1Locked = false;
                     updateT1Display();
                 }, 1500); 
             } else {
@@ -1727,7 +1632,10 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
 
         // --- TASK 5: WORD PING PONG (4 Levels) ---
         function startPingPong(level) {
+            invalidatePractice();
             t5SpeechLevel = level;
+            t5Order = roundFor('t5' + level, 'passedLevel' + level).order;
+            saveRounds();
             t5CurrentIndex = 0;
             t5Processing = false;
             
@@ -1740,6 +1648,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
         }
         
         function exitPingPong() {
+             invalidatePractice();
              t5Processing = false;
              stopListening(); // Make sure mic is turned off
              document.getElementById('t5-game-area').classList.add('hidden');
@@ -1755,7 +1664,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
         }
 
         function playCurrentT5Word() {
-            const item = vocabList[t5CurrentIndex];
+            const item = currentQuestion(t5Order, t5CurrentIndex);
             if(item) {
                 const utterance = new SpeechSynthesisUtterance(item.word);
                 utterance.lang = 'en-US';
@@ -1779,6 +1688,22 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
                 return;
             }
             try {
+                const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRec();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+                const epoch = practiceEpoch;
+                const questionId = t5Order[t5CurrentIndex];
+                const instance = recognition;
+                let consumed = false;
+                recognition.onresult = event => {
+                    if (consumed || instance !== recognition || epoch !== practiceEpoch || questionId !== t5Order[t5CurrentIndex] || t5Processing) return;
+                    consumed = true;
+                    checkSpeechResult(event.results[0][0].transcript);
+                };
+                recognition.onerror = event => { if (instance === recognition && epoch === practiceEpoch && questionId === t5Order[t5CurrentIndex]) handleSpeechError(event); };
+                recognition.onend = () => { if (instance === recognition && epoch === practiceEpoch && questionId === t5Order[t5CurrentIndex]) stopListeningUI(); };
                 recognition.start();
                 isListening = true;
                 document.getElementById('t5-mic-btn').classList.add('listening-ring', 'bg-red-500', 'text-white');
@@ -1799,6 +1724,14 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
             }
         }
 
+        function handleSpeechError(event) {
+            stopListeningUI();
+            if (event.error === 'aborted') return;
+            const text = event.error === 'no-speech' ? '未偵測到聲音，請再按一次麥克風。' :
+                event.error === 'not-allowed' || event.error === 'service-not-allowed' ? '請允許麥克風存取權限。' : '辨識失敗，請再試一次！';
+            document.getElementById('t5-sub-text').innerText = text;
+        }
+
         function stopListening() {
             if(recognition) {
                 // Aborting the recognition instead of stopping avoids triggering onend unexpectedly
@@ -1811,7 +1744,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
 
         function checkSpeechResult(transcript) {
             if (t5Processing) return;
-            const item = vocabList[t5CurrentIndex];
+            const item = currentQuestion(t5Order, t5CurrentIndex);
             const correctWord = item.word.toLowerCase().trim();
             const userSaid = transcript.toLowerCase().trim().replace(/[^a-z\s]/g, '');
 
@@ -2027,7 +1960,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
             document.getElementById('t5-skip-btn').classList.add('hidden');
             
             // 標記該單字曾使用過強制通關
-            vocabList[t5CurrentIndex].t5Forced = true;
+            currentQuestion(t5Order, t5CurrentIndex).t5Forced = true;
             
             handlePingPongSuccess();
         }
@@ -2035,12 +1968,9 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
         function updateT5Card() {
             // 自動跳過該關卡已完成的單字 (Skip completed items for the current level)
             while (t5CurrentIndex < vocabList.length) {
-                const item = vocabList[t5CurrentIndex];
-                let isCompleted = false;
-                if(t5SpeechLevel === 1) isCompleted = item.passedLevel1;
-                if(t5SpeechLevel === 2) isCompleted = item.passedLevel2;
-                if(t5SpeechLevel === 3) isCompleted = item.passedLevel3;
-                if(t5SpeechLevel === 4) isCompleted = item.passedLevel4;
+                const item = currentQuestion(t5Order, t5CurrentIndex);
+                const currentRound = rounds['t5' + t5SpeechLevel];
+                let isCompleted = currentRound.done.includes(item.id) || (Array.isArray(currentRound.skipped) && currentRound.skipped.includes(item.id));
                 
                 if (isCompleted) t5CurrentIndex++;
                 else break;
@@ -2055,13 +1985,8 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
 
             if (total === 0) return;
 
-            let completedCount = 0;
-            vocabList.forEach(i => {
-                if(t5SpeechLevel === 1 && i.passedLevel1) completedCount++;
-                if(t5SpeechLevel === 2 && i.passedLevel2) completedCount++;
-                if(t5SpeechLevel === 3 && i.passedLevel3) completedCount++;
-                if(t5SpeechLevel === 4 && i.passedLevel4) completedCount++;
-            });
+            let completedCount = rounds['t5' + t5SpeechLevel].done.length;
+            const skippedCount = Array.isArray(rounds['t5' + t5SpeechLevel].skipped) ? rounds['t5' + t5SpeechLevel].skipped.length : 0;
 
             // Check if level completed
             if(t5CurrentIndex >= total || completedCount >= total) {
@@ -2074,16 +1999,21 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
                         "太厲害了！接下來進入 Level 3：看英說英口說挑戰。",
                         "發音很棒！接下來進入最終挑戰 Level 4：看中說英。"
                     ];
-                    document.getElementById('t5-completion-title').innerText = titles[t5SpeechLevel];
-                    document.getElementById('t5-completion-msg').innerText = msgs[t5SpeechLevel];
+                    document.getElementById('t5-completion-title').innerText = skippedCount ? '本輪結束（有資料需教師確認）' : titles[t5SpeechLevel];
+                    document.getElementById('t5-completion-msg').innerText = skippedCount ? `有 ${skippedCount} 題教材缺漏，未計為答對。` : msgs[t5SpeechLevel];
                     document.getElementById('t5-level-completion').classList.remove('hidden');
                 } else {
                     document.getElementById('t5-final-completion').classList.remove('hidden');
+                    const missing = document.getElementById('t5-final-missing');
+                    const allSkipped = [1, 2, 3, 4].reduce((count, level) => count + (Array.isArray(rounds['t5' + level]?.skipped) ? rounds['t5' + level].skipped.length : 0), 0);
+                    document.getElementById('t5-final-title').innerText = allSkipped ? '本輪結束（有資料需教師確認）' : 'Ping Pong Master! 四關卡完全制霸！';
+                    missing.innerText = allSkipped ? `各關共有 ${allSkipped} 題次教材缺漏，未計為答對，需教師確認。` : '';
+                    missing.classList.toggle('hidden', !allSkipped);
                 }
                 return;
             }
 
-            const item = vocabList[t5CurrentIndex];
+            const item = currentQuestion(t5Order, t5CurrentIndex);
             
             // Reset Card Styles
             card.classList.remove('bg-green-50', 'border-green-400');
@@ -2106,6 +2036,36 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
             const micBtn = document.getElementById('t5-mic-btn');
             micBtn.className = "relative w-20 h-20 rounded-full bg-gray-100 text-gray-500 text-3xl hover:bg-gray-200 transition-colors shadow-sm focus:outline-none flex items-center justify-center z-10";
 
+            document.getElementById('t5-current-num').innerText = Math.min(t5CurrentIndex + 1, total);
+            document.getElementById('t5-total-num').innerText = total;
+            document.getElementById('t5-progress').style.width = `${(completedCount / total) * 100}%`;
+
+            if (!String(item.word || '').trim() || ((t5SpeechLevel === 2 || t5SpeechLevel === 4) && !String(item.meaning || '').trim())) {
+                modeLabel.innerText = '教材資料不完整';
+                mainText.innerText = item.word || '英文單字缺漏';
+                mainText.onclick = null;
+                subText.innerText = '此題缺少必要的英文或中文資料，需教師確認；跳過不會計為答對。';
+                optionsGrid.innerHTML = '';
+                optionsGrid.classList.remove('hidden');
+                micContainer.classList.add('hidden');
+                replayBtn.classList.add('hidden');
+                const skip = document.createElement('button');
+                skip.className = 'px-6 py-3 bg-gray-200 text-gray-700 rounded-xl font-bold';
+                skip.innerText = '跳過此題';
+                const epoch = practiceEpoch, id = item.id;
+                skip.onclick = () => {
+                    if (epoch !== practiceEpoch || t5Order[t5CurrentIndex] !== id) return;
+                    const round = rounds['t5' + t5SpeechLevel];
+                    if (!Array.isArray(round.skipped)) round.skipped = [];
+                    if (!round.skipped.includes(id)) round.skipped.push(id);
+                    saveRounds();
+                    t5CurrentIndex++;
+                    updateT5Card();
+                };
+                optionsGrid.appendChild(skip);
+                return;
+            }
+
 
             // Setup per Level
             if (t5SpeechLevel === 1) { // Listen -> Select Word
@@ -2115,7 +2075,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
                 optionsGrid.classList.remove('hidden');
                 micContainer.classList.add('hidden');
                 generateOptions(item, 'word');
-                setTimeout(playCurrentT5Word, 500); // Auto play
+                { const epoch = practiceEpoch, id = item.id; setTimeout(() => { if (epoch === practiceEpoch && t5Order[t5CurrentIndex] === id) playCurrentT5Word(); }, 500); }
                 replayBtn.classList.remove('hidden'); 
                 mainText.onclick = playCurrentT5Word;
                 mainText.style.cursor = 'pointer';
@@ -2127,7 +2087,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
                 optionsGrid.classList.remove('hidden');
                 micContainer.classList.add('hidden');
                 generateOptions(item, 'meaning');
-                setTimeout(playCurrentT5Word, 500);
+                { const epoch = practiceEpoch, id = item.id; setTimeout(() => { if (epoch === practiceEpoch && t5Order[t5CurrentIndex] === id) playCurrentT5Word(); }, 500); }
                 replayBtn.classList.remove('hidden');
                 mainText.onclick = playCurrentT5Word;
                 mainText.style.cursor = 'pointer';
@@ -2153,9 +2113,6 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
                 mainText.style.cursor = 'default';
             }
             
-            document.getElementById('t5-current-num').innerText = Math.min(completedCount + 1, total);
-            document.getElementById('t5-total-num').innerText = total;
-            document.getElementById('t5-progress').style.width = `${(completedCount / total) * 100}%`;
         }
 
         function generateOptions(correctItem, type) {
@@ -2163,11 +2120,13 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
             grid.innerHTML = '';
             
             // Pick 3 distractors
-            let distractors = vocabList.filter(i => i.id !== correctItem.id);
-            distractors.sort(() => Math.random() - 0.5);
-            let options = distractors.slice(0, 3);
+            const label = item => (type === 'word' ? item.word : item.meaning).trim();
+            const normalize = value => value.replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+            const seen = new Set([normalize(label(correctItem))]);
+            const distractors = shuffle(vocabList.filter(i => i.id !== correctItem.id));
+            let options = distractors.filter(item => { const value = normalize(label(item)); if (!value || seen.has(value)) return false; seen.add(value); return true; }).slice(0, 3);
             options.push(correctItem);
-            options.sort(() => Math.random() - 0.5);
+            options = shuffle(options);
 
             options.forEach(opt => {
                 const btn = document.createElement('button');
@@ -2198,7 +2157,8 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
             if (recognition) recognition.abort();
 
             const card = document.getElementById('t5-card');
-            const item = vocabList[t5CurrentIndex];
+            const item = currentQuestion(t5Order, t5CurrentIndex);
+            completeRoundItem('t5' + t5SpeechLevel, item.id);
             
             if(t5SpeechLevel === 1) item.passedLevel1 = true;
             if(t5SpeechLevel === 2) item.passedLevel2 = true;
@@ -2217,7 +2177,9 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
             createConfetti(15);
             showFirework('t5-firework-overlay');
 
+            const epoch = practiceEpoch;
             setTimeout(() => {
+                if (epoch !== practiceEpoch) return;
                 t5CurrentIndex++;
                 updateT5Card();
             }, 1500);
@@ -2230,7 +2192,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
         }
 
         function playCurrentT6Word() {
-            const item = vocabList[t6CurrentIndex];
+            const item = currentQuestion(t6Order, t6CurrentIndex);
             if(item) {
                 const utterance = new SpeechSynthesisUtterance(item.word);
                 utterance.lang = 'en-US';
@@ -2241,14 +2203,14 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
 
         function updateT6Display() {
             // 自動跳過已完成的單字 (Skip completed items)
-            while(t6CurrentIndex < vocabList.length && vocabList[t6CurrentIndex].spellingCompleted) {
+            while(t6CurrentIndex < vocabList.length && rounds.t6.done.includes(t6Order[t6CurrentIndex])) {
                 t6CurrentIndex++;
             }
 
             const content = document.getElementById('t6-content');
             const completion = document.getElementById('t6-completion');
             const total = vocabList.length;
-            const completedCount = vocabList.filter(i => i.spellingCompleted).length;
+            const completedCount = rounds.t6.done.length;
 
             if (total === 0) return;
 
@@ -2262,7 +2224,7 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
             content.classList.remove('hidden');
             completion.classList.add('hidden');
 
-            const item = vocabList[t6CurrentIndex];
+            const item = currentQuestion(t6Order, t6CurrentIndex);
             document.getElementById('t6-current-num').innerText = Math.min(completedCount + 1, total);
             document.getElementById('t6-total-num').innerText = total;
             document.getElementById('t6-progress').style.width = `${(completedCount / total) * 100}%`;
@@ -2273,18 +2235,21 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
             document.getElementById('t6-feedback-text').style.opacity = '0';
             
             // Auto play audio after a slight delay
-            setTimeout(playCurrentT6Word, 500);
+            { const epoch = practiceEpoch, id = item.id; setTimeout(() => { if (epoch === practiceEpoch && t6Order[t6CurrentIndex] === id) playCurrentT6Word(); }, 500); }
         }
 
         function checkSpelling() {
+            if (t6Locked) return;
             const input = document.getElementById('t6-input');
             const feedback = document.getElementById('t6-feedback-text');
-            const item = vocabList[t6CurrentIndex];
+            const item = currentQuestion(t6Order, t6CurrentIndex);
             
             const userAnswer = input.value.trim().toLowerCase();
             const correctAnswer = item.word.toLowerCase();
 
             if (userAnswer === correctAnswer) {
+                t6Locked = true;
+                completeRoundItem('t6', item.id);
                 // Success
                 item.spellingCompleted = true;
                 saveProgress(); // SAVE
@@ -2293,8 +2258,11 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
                 feedback.className = "h-6 text-green-500 text-sm font-bold mt-2 transition-opacity";
                 feedback.style.opacity = '1';
                 
+                const epoch = practiceEpoch;
                 setTimeout(() => {
+                    if (epoch !== practiceEpoch) return;
                     t6CurrentIndex++;
+                    t6Locked = false;
                     updateT6Display();
                 }, 1200);
             } else {
@@ -2434,3 +2402,4 @@ to the full | to/the/full | [tu ðə fʊl] | 盡可能`
     </script>
 </body>
 </html>
+
